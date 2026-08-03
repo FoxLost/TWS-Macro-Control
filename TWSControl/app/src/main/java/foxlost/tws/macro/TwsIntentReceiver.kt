@@ -87,8 +87,10 @@ class TwsIntentReceiver : BroadcastReceiver() {
                     for (pkt in packets) {
                         out.write(pkt)
                         out.flush()
-                        Thread.sleep(50)
+                        Thread.sleep(100)
                     }
+                    // Wait for TWS to process and save EQ to NVRAM before closing
+                    Thread.sleep(1000)
                     socket.close()
                     Log.d(TAG, "Sent $mode via own SPP OK (${packets.size} packets)")
                 } catch (e: IOException) {
